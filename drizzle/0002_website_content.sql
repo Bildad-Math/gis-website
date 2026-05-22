@@ -1,0 +1,20 @@
+CREATE TABLE `website_content` (
+	`id` varchar(64) NOT NULL,
+	`type` enum('update','campaign','event') NOT NULL,
+	`title` varchar(255) NOT NULL,
+	`summary` text NOT NULL,
+	`body` text NOT NULL,
+	`category` varchar(120) NOT NULL,
+	`image_url` text,
+	`published` boolean NOT NULL DEFAULT true,
+	`featured` boolean NOT NULL DEFAULT false,
+	`event_date` varchar(120),
+	`event_time` varchar(120),
+	`location` varchar(255),
+	`venue` varchar(255),
+	`slug` varchar(255) NOT NULL,
+	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`published_at` timestamp,
+	CONSTRAINT `website_content_id` PRIMARY KEY(`id`)
+);
